@@ -267,16 +267,6 @@ ${cuerpo}
 ${pie()}`];
 }
 
-const DATOS_TITULAR = `    <ul>
-      <li>Denominación social: ${EMPRESA.razonSocial}</li>
-      <li>CIF: ${EMPRESA.cif}</li>
-      <li>Inscrita en el ${EMPRESA.registro}. IRUS ${EMPRESA.irus}</li>
-      <li>Domicilio social: ${EMPRESA.domicilio}, ${EMPRESA.cp} ${EMPRESA.localidad}, ${EMPRESA.provincia}</li>
-      <li>Teléfono: ${EMPRESA.telefonoVisible}</li>
-      <li>Correo: <a href="mailto:${EMPRESA.email}">${EMPRESA.email}</a></li>
-      <li>Empresa instaladora autorizada en baja tensión nº ${EMPRESA.instalador} ante la Dirección General de Industria del Gobierno de Canarias</li>
-    </ul>`;
-
 // Texto unificado con los avisos legales de villasproperties.es y okservice.es.
 const AVISO_LEGAL = paginaTexto({
   archivo: 'aviso-legal.html',
@@ -284,22 +274,29 @@ const AVISO_LEGAL = paginaTexto({
   descripcion: `Aviso legal del sitio de ${EMPRESA.razonSocial}.`,
   entradilla: 'Quién está detrás de esta web, con qué datos y en qué condiciones. Lo exige la Ley 34/2002 (LSSI-CE).',
   cuerpo: `    <h2>Titular del sitio</h2>
-    <p>Este sitio web es propiedad de ${EMPRESA.razonSocial}, que opera con las marcas comerciales #Okservice.es, Villa's Properties y biovida.shop.</p>
-${DATOS_TITULAR}
+    <p>Esta web es de VILLVERG SOLUCIONES INTEGRALES SL, que trabaja con la marca comercial #Okservice.es, Villa's Properties, AUTARKIA y biovida.shop.</p>
+    <ul>
+      <li>Denominación social: VILLVERG SOLUCIONES INTEGRALES SL</li>
+      <li>CIF: B19430115</li>
+      <li>Domicilio social: C/ Mencey Anaga 23, portal 1, puerta 19, Residencial Biltmore, Las Chafiras, 38639 San Miguel de Abona, Santa Cruz de Tenerife</li>
+      <li>Inscrita en el Registro Mercantil de Santa Cruz de Tenerife, sección 8, hoja TF-73004, inscripción 2 (27/09/2024). IRUS 1000429977910</li>
+      <li>Teléfono: 679 32 52 22</li>
+      <li>Correo: <a href="mailto:info@villverg.com">info@villverg.com</a></li>
+      <li>Instalador autorizado de baja tensión nº 25094 ante la Dirección General de Industria del Gobierno de Canarias; titular de la autorización: José Antonio Vergara</li>
+    </ul>
     <h2>Objeto</h2>
-    <p>Este sitio presenta la sociedad y sus marcas. Desde aquí no se contratan servicios: cada marca tiene su web, con sus propias condiciones (<a href="https://okservice.es/terms" rel="noopener">okservice.es</a> y <a href="https://villasproperties.es/aviso-legal" rel="noopener">villasproperties.es</a>). El uso de la web implica la aceptación de estas condiciones.</p>
+    <p>Esta web presenta la sociedad y sus marcas. Desde aquí no se contrata nada: cada marca tiene su propia web y sus condiciones.</p>
+    <p>El uso de la web no obliga a contratar nada.</p>
     <h2>Propiedad intelectual</h2>
-    <p>Los textos, gráficos y el diseño de este sitio son de ${EMPRESA.razonSocial}, salvo que se indique otra cosa. Su reproducción total o parcial requiere autorización previa por escrito.</p>
+    <p>Los textos, las fotos, el diseño y la marca de este sitio son de VILLVERG SOLUCIONES INTEGRALES SL o se usan con permiso. Para reproducirlos hace falta autorización por escrito.</p>
     <h2>Enlaces</h2>
-    <p>Las webs de las marcas pertenecen a la misma sociedad. De los sitios de terceros no controlamos ni respondemos de sus contenidos ni de sus políticas de privacidad.</p>
+    <p>De los sitios de terceros a los que enlazamos no controlamos ni los contenidos ni sus políticas de privacidad.</p>
     <h2>Responsabilidad</h2>
-    <p>${EMPRESA.razonSocial} no garantiza la disponibilidad continuada del sitio ni responde de los daños derivados de su uso, de su falta de disponibilidad o de errores en los contenidos, sin perjuicio de lo que disponga la normativa aplicable.</p>
+    <p>Cuidamos que la información sea correcta y esté al día, pero no podemos garantizar que el sitio esté siempre disponible ni libre de errores. Esto no limita los derechos que la ley te da como consumidor.</p>
     <h2>Protección de datos</h2>
-    <p>El tratamiento de datos personales se explica en la <a href="${BASE}/privacidad.html">política de privacidad</a>.</p>
-    <h2>Legislación y jurisdicción</h2>
-    <p>Estas condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales de Santa Cruz de Tenerife, salvo que la normativa de consumo establezca otro fuero.</p>
-    <h2>Reclamaciones</h2>
-    <p>Puedes dirigir cualquier reclamación a <a href="mailto:${EMPRESA.email}">${EMPRESA.email}</a>. La Comisión Europea ofrece además una plataforma de resolución de litigios en línea en <a href="https://ec.europa.eu/consumers/odr" rel="noopener">ec.europa.eu/consumers/odr</a>.</p>`,
+    <p>Cómo tratamos tus datos está explicado en la <a href="/privacidad.html">política de privacidad</a>.</p>
+    <h2>Ley aplicable y reclamaciones</h2>
+    <p>Se aplica la ley española. Si eres consumidor, son competentes los juzgados de tu domicilio; en los demás casos, los de Santa Cruz de Tenerife. Puedes enviarnos cualquier reclamación a <a href="mailto:info@villverg.com">info@villverg.com</a>.</p>`,
 });
 
 const PRIVACIDAD = paginaTexto({
@@ -307,24 +304,49 @@ const PRIVACIDAD = paginaTexto({
   titulo: 'Política de privacidad',
   descripcion: `Política de privacidad del sitio de ${EMPRESA.razonSocial}.`,
   entradilla: 'Qué datos tratamos, para qué y cómo puedes ejercer tus derechos.',
-  cuerpo: `    <h2>Responsable</h2>
-    <p>${EMPRESA.razonSocial} es la responsable del tratamiento de los datos que nos facilites, tanto aquí como en las webs de sus marcas.</p>
-${DATOS_TITULAR}
-    <h2>Qué datos y para qué</h2>
-    <p>Esta web no tiene formularios: solo tratamos los datos que nos des si nos escribes o nos llamas, para:</p>
+  cuerpo: `    <p>Última actualización: 23 de diciembre de 2026.</p>
+    <h2>Quién es el responsable</h2>
+    <p>VILLVERG SOLUCIONES INTEGRALES SL (#Okservice.es, Villa's Properties, AUTARKIA y biovida.shop).</p>
     <ul>
-      <li>Atender tu consulta y, si contratas, gestionar la relación con nosotros.</li>
-      <li>Enviarte información sobre servicios parecidos a los que pediste, por interés legítimo en mantener la relación. Puedes oponerte cuando quieras.</li>
-      <li>Cumplir las obligaciones fiscales, contables y legales.</li>
+      <li>Denominación social: VILLVERG SOLUCIONES INTEGRALES SL</li>
+      <li>CIF: B19430115</li>
+      <li>Domicilio social: C/ Mencey Anaga 23, portal 1, puerta 19, Residencial Biltmore, Las Chafiras, 38639 San Miguel de Abona, Santa Cruz de Tenerife</li>
+      <li>Inscrita en el Registro Mercantil de Santa Cruz de Tenerife, sección 8, hoja TF-73004, inscripción 2 (27/09/2024). IRUS 1000429977910</li>
+      <li>Teléfono: 679 32 52 22</li>
+      <li>Correo: <a href="mailto:info@villverg.com">info@villverg.com</a></li>
+      <li>Instalador autorizado de baja tensión nº 25094 ante la Dirección General de Industria del Gobierno de Canarias; titular de la autorización: José Antonio Vergara</li>
     </ul>
-    <h2>Cuánto tiempo</h2>
-    <p>El necesario para atender tu consulta y, si hay relación comercial, los plazos que fija la normativa fiscal y mercantil.</p>
+    <h2>Qué datos tratamos</h2>
+    <p>Esta web no tiene formularios. Solo tratamos los datos que nos des si nos escribes o nos llamas: nombre, teléfono, correo y lo que nos cuentes. Si pasas a ser cliente o proveedor, también los de facturación y pago.</p>
+    <p>Nos los das tú, o la persona o empresa que te representa.</p>
+    <h2>Para qué los usamos y con qué base legal</h2>
+    <ul>
+      <li>Contestarte y, si lo pides, prepararte una oferta. Base legal: medidas previas a un contrato que tú pides.</li>
+      <li>Gestionar la relación con clientes y proveedores. Base legal: el contrato.</li>
+      <li>Facturar y llevar la contabilidad. Base legal: obligación legal.</li>
+      <li>Enviarte información sobre servicios parecidos a los que ya nos contrataste. Base legal: interés legítimo. Puedes decir que no en cualquier momento escribiendo a <a href="mailto:info@villverg.com">info@villverg.com</a>.</li>
+    </ul>
+    <p>Si no nos das los datos necesarios para un presupuesto, un trámite o una factura, no podremos hacerlo. No tomamos decisiones automáticas que te afecten legalmente.</p>
+    <h2>Cuánto tiempo los guardamos</h2>
+    <ul>
+      <li>Consultas, conversaciones y presupuestos que no llegan a contratarse: un año desde el último contacto.</li>
+      <li>Facturas y contabilidad: seis años, como exige el Código de Comercio.</li>
+    </ul>
+    <h2>A quién se los damos</h2>
+    <p>No vendemos tus datos. Solo los reciben:</p>
+    <ul>
+      <li>Nuestra gestoría, la Agencia Tributaria, la Agencia Tributaria Canaria y los bancos, para facturas, impuestos y pagos.</li>
+      <li>Proveedores que nos prestan servicios informáticos por encargo nuestro: alojamiento (Hostinger, con el servidor en Francia), correo y archivos (Google) y mensajería (WhatsApp, de Meta, y Telegram para avisos internos).</li>
+      <li>Proveedores de inteligencia artificial que ayudan a responder el chat y a preparar documentos: OpenAI, Anthropic y ElevenLabs (respuestas de voz).</li>
+      <li>GitHub, que aloja esta web y puede registrar la dirección IP de las visitas por seguridad.</li>
+    </ul>
+    <h2>Transferencias fuera de la Unión Europea</h2>
+    <p>Algunos de esos proveedores son de Estados Unidos o pueden tratar datos allí. En ese caso la transferencia se apoya en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo de la Comisión Europea. Los avisos internos por Telegram también pueden pasar por servidores de fuera de la Unión.</p>
     <h2>Tus derechos</h2>
-    <p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y retirar cualquier consentimiento, escribiendo a <a href="mailto:${EMPRESA.email}">${EMPRESA.email}</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
+    <p>Puedes pedir el acceso a tus datos, su rectificación o supresión, la limitación u oposición al tratamiento y la portabilidad, y retirar un consentimiento que nos hayas dado. Escribe a <a href="mailto:info@villverg.com">info@villverg.com</a> diciendo qué derecho ejerces; te contestaremos en un mes como máximo. Solo te pediremos acreditar tu identidad si tenemos dudas razonables.</p>
+    <p>Si crees que no lo hemos hecho bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).</p>
     <h2>Cookies</h2>
-    <p>Esta web no usa cookies de análisis, de publicidad ni de perfilado, y no guarda nada en tu navegador. Las fuentes y los estilos se sirven desde el propio sitio.</p>
-    <h2>Alojamiento</h2>
-    <p>El sitio se sirve desde GitHub Pages (GitHub, Inc.), que puede registrar la dirección IP de las visitas por motivos técnicos y de seguridad según su propia política de privacidad.</p>`,
+    <p>Esta web no usa cookies de análisis, de publicidad ni de perfilado, y no guarda nada en tu navegador.</p>`,
 });
 
 const PAGINA_404 = ['404.html', `${head({ titulo: 'Página no encontrada · VILLVERG', descripcion: 'Esta página no existe.', ruta: '/404.html', indexable: false })}
